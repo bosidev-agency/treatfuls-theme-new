@@ -6,7 +6,8 @@
           {
             "id": {{ item.id }},
             "quantity": {{ item.quantity }},
-            "inventory_quantity": {{ item.variant.inventory_quantity }}
+            {%- comment -%} null = not limited (untracked or continue selling) {%- endcomment -%}
+            "inventory_quantity": {% if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny' %}{{ item.variant.inventory_quantity }}{% else %}null{% endif %}
             {% if item.item_components.size > 0 %}
               ,
               "components": [
@@ -14,7 +15,7 @@
                   {
                     "id": {{ component.id }},
                     "quantity": {{ component.quantity }},
-                    "inventory_quantity": {{ component.variant.inventory_quantity }}
+                    "inventory_quantity": {% if component.variant.inventory_management == 'shopify' and component.variant.inventory_policy == 'deny' %}{{ component.variant.inventory_quantity }}{% else %}null{% endif %}
                   }{% if forloop.last == false %},{% endif %}
                 {% endfor %}
               ]
