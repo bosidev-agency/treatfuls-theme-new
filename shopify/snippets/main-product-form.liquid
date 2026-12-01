@@ -139,12 +139,8 @@
             {% assign has_preorder = true %}
             {% assign pre_order_product = content_product.product %}
           {% endif %}
-          {% if content_product.available == false %}
+          {% if content_product.available == false or content_product.quantity < content_product.inventory_quantity %}
             {% assign is_out_of_stock = true %}
-          {% elsif content_product.inventory_management == 'shopify' and content_product.inventory_policy == 'deny' %}
-            {% if content_product.inventory_quantity < content.quantity.value %}
-              {% assign is_out_of_stock = true %}
-            {% endif %}
           {% endif %}
         {% endfor %}
       {% endif %}
@@ -167,7 +163,6 @@
           <input type="hidden" id="PreorderShipping" name="properties[{{ 'products.pre_order.shipping' | t }}]" value="{{ product.metafields.custom.preorder_date }}" data-product-property>
         {%- endif -%}
       {% endif %}
-      <div class="error-message hidden"></div>
       <button
         class="button product-form__button"
         type="submit"
