@@ -109,9 +109,7 @@ class RaffleForm extends HTMLElement {
   }
 
   connectedCallback() {
-    this.raffleForm = this.querySelector(
-      'form[action="/apps/raffle-form"]',
-    );
+    this.raffleForm = this.querySelector("form");
     this.submitButton = this.querySelector('button[type="submit"]');
     this.postSuccessAnchor = this.dataset.postSuccessAnchor;
     this.successMessage = this.querySelector(".raffle-form__success-message");
