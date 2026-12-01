@@ -90,7 +90,7 @@
         "title": "Süße Geschenke mit persönlicher Note.",
         "text": "<p>Dein Spruch, ein cremiger Spread oder eine unserer limitierten Tassen und 8 Riegel nach Wahl. Stell deine ganz persönliche Geschenkbox zusammen und verschenke süße Freude.</p>",
         "background_color": "#d04d75",
-        "accent_color": "#B484A8",
+        "accent_color": "#b484a8",
         "hover_color": "#d04d75",
         "show_base_triangular_line": true
       }
@@ -329,6 +329,7 @@
       ],
       "settings": {
         "hide_on_mobile": false,
+        "columns_desktop": 4,
         "title": "nicht noch so ein Bio-Riegel…",
         "subtitle": "sondern der Snack, der zeigt, dass bio alles kann, nur nicht langweilig sein. Unsere treats sind reich an Ballaststoffen, ohne Industriezucker und nur mit der natürlichen Süße der Dattel gesüßt. 40% weniger Zucker als herkömmliche Süßigkeiten, aber so gut, dass es sich anfühlt wie eine Sünde. Ist es aber nicht! Fair-Trade-Schokolade außen, beste Bio-Zutaten innen, recycelbare Verpackung drumherum und ganz viel Herz, Leidenschaft und Spaß dazwischen.",
         "button_text": "",
@@ -412,6 +413,7 @@
       ],
       "settings": {
         "hide_on_mobile": false,
+        "columns_desktop": 6,
         "title": "Hier gibt’s treatfuls",
         "subtitle": "In ausgewählten Märkten deutschlandweit & in Österreich erhältlich",
         "button_text": "Ab zum Storefinder",

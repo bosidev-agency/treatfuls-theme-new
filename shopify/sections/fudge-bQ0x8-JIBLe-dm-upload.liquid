@@ -55,7 +55,229 @@
   #dm-kassenbon-upload .dm-upload-success .dm-upload-success-preview { margin-bottom: 16px; font-size: 13px; }
   #dm-kassenbon-upload .dm-upload-success h2:focus { outline: none; }
 </style>
-<script src="{{ 'fudge-H8quH-dm-drive-upload.js' | asset_url }}" defer></script>
+<script>
+(() => {
+  'use strict';
+  const MAX_BYTES = 5 * 1024 * 1024;
+  const MIME_TYPES = new Set(['image/jpeg', 'image/png', 'application/pdf']);
+  const STATES = {
+    checking: 'Die Upload-Verbindung wird geprüft …',
+    ready: 'Du kannst deinen Kassenbon jetzt einreichen.',
+    disabled: 'Der Kassenbon-Upload ist noch nicht freigeschaltet. Bitte versuche es später erneut.',
+    unavailable: 'Die Upload-Verbindung ist gerade nicht erreichbar. Bitte lade die Seite neu oder versuche es später erneut.',
+    sending: 'Dein Kassenbon wird übertragen. Bitte lasse diese Seite geöffnet.',
+    success: 'Dein Kassenbon wurde erfolgreich eingereicht. Nach der Prüfung erhältst du deinen Gutscheincode per E-Mail.'
+  };
+  document.querySelectorAll('[data-dm-drive-form]').forEach(init);
+  document.addEventListener('shopify:section:load', (event) => {
+    event.target.querySelectorAll('[data-dm-drive-form]').forEach(init);
+  });
+
+  function init(form) {
+    if (form.dataset.driveInitialized) return;
+    form.dataset.driveInitialized = 'true';
+    const endpoint = form.dataset.endpoint;
+    const submit = form.querySelector('[type="submit"]');
+    const retry = form.querySelector('[data-dm-upload-retry]');
+    const status = form.querySelector('[data-dm-upload-status]');
+    const card = form.closest('.dm-upload-card');
+    const confirmation = card?.querySelector('[data-dm-upload-success]');
+    const entryContent = card ? Array.from(card.querySelectorAll('[data-dm-upload-entry]')) : [];
+    const fileInput = form.elements.receipt;
+    const fields = Array.from(form.querySelectorAll('input'));
+    const attemptKey = 'treatfuls:dm:drive-attempt:v1';
+    const previewKey = 'treatfuls:dm:drive-preview:v1';
+    let state = 'checking';
+    let available = false;
+    let busy = false;
+    let finished = false;
+    let preview = '';
+    let healthVersion = 0;
+
+    function readSession(key) {
+      try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (_) { return null; }
+    }
+    function writeSession(key, value) {
+      try { sessionStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* Storage is optional. */ }
+    }
+    function show(next, message) {
+      state = next;
+      status.hidden = status.hasAttribute('data-hide-connection-hints') && ['checking', 'ready'].includes(next);
+      status.textContent = status.hidden ? '' : (preview ? 'Vorschau – keine Datenübertragung: ' : '') + (message || STATES[next]);
+      form.dataset.uploadState = next;
+      form.setAttribute('aria-busy', String(busy || next === 'checking'));
+      submit.disabled = !!preview || busy || finished || !available;
+      submit.textContent = next === 'sending' ? 'Kassenbon wird übertragen …' : next === 'success' ? 'Kassenbon eingereicht' : 'Gutschein sichern';
+      if (retry) retry.hidden = busy || finished || !['disabled', 'unavailable'].includes(next);
+      fields.forEach((field) => { field.disabled = busy || finished; });
+      if (confirmation) {
+        const confirmed = next === 'success';
+        if (confirmed && !card.hasAttribute('data-upload-confirmed')) {
+          card.style.minHeight = `${card.getBoundingClientRect().height}px`;
+        }
+        card.toggleAttribute('data-upload-confirmed', confirmed);
+        if (!confirmed) card.style.removeProperty('min-height');
+        entryContent.forEach((element) => { element.hidden = confirmed; });
+        form.hidden = confirmed;
+        confirmation.hidden = !confirmed;
+        confirmation.querySelector('[data-dm-success-preview]').hidden = !preview;
+        card.closest('section')?.setAttribute('aria-labelledby', confirmed ? 'dm-upload-success-title' : 'dm-upload-title');
+        if (confirmed && !preview) confirmation.querySelector('h2').focus({ preventScroll: true });
+      }
+    }
+    async function request(options, timeout) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeout);
+      try {
+        const response = await fetch(endpoint, {
+          ...options, credentials: 'omit', redirect: 'follow', signal: controller.signal
+        });
+        if (!response.ok) throw new Error('HTTP_ERROR');
+        return await response.json();
+      } finally { clearTimeout(timer); }
+    }
+    async function checkConnection() {
+      if (busy || finished) return;
+      const version = ++healthVersion;
+      available = false;
+      show('checking');
+      try {
+        const health = await request({ method: 'GET', cache: 'no-store' }, 20000);
+        if (version !== healthVersion || !form.isConnected || preview) return;
+        if (health.service !== 'treatfuls-dm-cashback' || typeof health.uploadsEnabled !== 'boolean') throw new Error('INVALID_SERVICE');
+        available = health.uploadsEnabled;
+        show(available ? 'ready' : 'disabled');
+      } catch (_) {
+        if (version === healthVersion && !preview) show('unavailable');
+      }
+    }
+    function checkFile() {
+      const file = fileInput.files[0];
+      fileInput.setCustomValidity('');
+      if (!file) return false;
+      if (!MIME_TYPES.has(file.type)) fileInput.setCustomValidity('Bitte wähle ein JPG, PNG oder PDF aus.');
+      else if (!file.size || file.size > MAX_BYTES) fileInput.setCustomValidity('Der Kassenbon darf maximal 5 MB groß sein und nicht leer sein.');
+      return fileInput.validity.valid;
+    }
+    fileInput.addEventListener('change', checkFile);
+    retry?.addEventListener('click', () => {
+      preview = '';
+      writeSession(previewKey, '');
+      checkConnection();
+    });
+
+    let lastAttempt = readSession(attemptKey);
+    async function attemptId(file, name, email, newsletterConsent) {
+      // Only a fingerprint and a random ID are kept across reloads, never names,
+      // email addresses or the receipt itself. Re-select the file after a reload.
+      const fileBytes = await file.arrayBuffer();
+      const hash = await crypto.subtle.digest('SHA-256', fileBytes);
+      const fileHash = Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
+      const meta = new TextEncoder().encode(JSON.stringify([fileHash, name, email, newsletterConsent, true]));
+      const metaHash = await crypto.subtle.digest('SHA-256', meta);
+      const fingerprint = Array.from(new Uint8Array(metaHash), (b) => b.toString(16).padStart(2, '0')).join('');
+      if (!lastAttempt || lastAttempt.fingerprint !== fingerprint || !/^[a-f0-9-]{36}$/i.test(lastAttempt.id)) {
+        lastAttempt = { fingerprint, id: crypto.randomUUID() };
+        writeSession(attemptKey, lastAttempt);
+      }
+      return lastAttempt.id;
+    }
+    function base64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('READ_FAILED'));
+        reader.onload = () => {
+          if (typeof reader.result !== 'string' || !reader.result.includes(',')) reject(new Error('READ_FAILED'));
+          else resolve(reader.result.slice(reader.result.indexOf(',') + 1));
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (preview || busy || finished || !available) return;
+      checkFile();
+      if (!form.reportValidity()) return;
+      const file = fileInput.files[0];
+      if (!file) return;
+      const name = form.elements.first_name.value.trim();
+      const email = form.elements.email.value.trim();
+      if (!name) {
+        form.elements.first_name.setCustomValidity('Bitte gib deinen Vornamen ein.');
+        form.elements.first_name.reportValidity();
+        return;
+      }
+      const newsletterConsent = form.elements.newsletter.checked;
+      const website = form.elements.website.value;
+      busy = true;
+      show('sending');
+      try {
+        const submissionId = await attemptId(file, name, email, newsletterConsent);
+        const receipt = { mimeType: file.type, base64: await base64(file) };
+        const result = await request({
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify({ submissionId, firstName: name, email, termsAccepted: true, newsletterConsent, website, receipt })
+        }, 90000);
+        if (result.ok === true && result.submissionId === submissionId) {
+          finished = true;
+          busy = false;
+          show('success');
+          return;
+        }
+        busy = false;
+        if (result.code === 'DISABLED') {
+          available = false;
+          show('disabled');
+        } else if (result.code === 'DAILY_LIMIT') {
+          available = false;
+          show('unavailable', 'Heute können keine weiteren Kassenbons angenommen werden. Bitte versuche es morgen erneut.');
+        } else if (result.code === 'INVALID_INPUT') {
+          show('error', 'Die Angaben oder die Datei konnten nicht angenommen werden. Bitte prüfe deine Angaben und wähle ein gültiges JPG, PNG oder PDF bis 5 MB aus.');
+        } else if (result.code === 'BUSY') {
+          show('error', 'Es werden gerade mehrere Kassenbons eingereicht. Bitte versuche es gleich mit denselben Angaben erneut.');
+        } else if (result.ok === false) {
+          show('error', 'Die Speicherung konnte nicht bestätigt werden. Bitte versuche es mit denselben Angaben und derselben Datei erneut.');
+        } else {
+          throw new Error('UNCONFIRMED');
+        }
+      } catch (_) {
+        busy = false;
+        show('error', 'Die Speicherung konnte nicht bestätigt werden. Bitte prüfe deine Internetverbindung und versuche es mit denselben Angaben und derselben Datei erneut.');
+      }
+    });
+    form.elements.first_name.addEventListener('input', () => form.elements.first_name.setCustomValidity(''));
+
+    // Fudge debug controls — preview-only, no-ops live. See .skills/storefront/debug-ui.md.
+    // Preview states never enable submission or fake a server confirmation.
+    function previewState(next) {
+      if (busy || finished) return { state, busy, available, finished };
+      preview = Object.hasOwn(STATES, next) || next === 'error' ? next : '';
+      writeSession(previewKey, preview);
+      ++healthVersion;
+      if (!preview) { checkConnection(); return { preview: false }; }
+      show(preview, preview === 'error' ? 'Die Speicherung konnte nicht bestätigt werden. Bitte erneut versuchen.' : undefined);
+      return { state, preview: true };
+    }
+    window.__fudgeDebug?.panel((root) => {
+      const label = document.createElement('label');
+      label.textContent = 'Kassenbon-Formular ansehen: ';
+      const select = document.createElement('select');
+      const options = [['', 'Echte Verbindung'], ['checking', 'Verbindung wird geprüft'], ['disabled', 'Upload gesperrt'], ['ready', 'Upload bereit'], ['sending', 'Übertragung läuft'], ['success', 'Erfolgreiche Einreichung'], ['error', 'Speicherung nicht bestätigt'], ['unavailable', 'Verbindung nicht erreichbar']];
+      options.forEach(([value, text]) => select.add(new Option(text, value)));
+      select.value = preview;
+      select.addEventListener('change', () => previewState(select.value));
+      label.append(select);
+      root.append(label);
+    });
+    window.__fudgeDebug?.command('Kassenbon-Vorschau', previewState);
+    window.__fudgeDebug?.command('Kassenbon-Status', () => ({ state, busy, available, finished, preview: !!preview }));
+    const savedPreview = window.__fudgeDebug ? readSession(previewKey) : '';
+    if (savedPreview) previewState(savedPreview);
+    else checkConnection();
+  }
+})();
+</script>
 {% schema %}
 {"name":"dm · Kassenbon-Upload","settings":[],"blocks":[{"type":"@app"}]}
 {% endschema %}

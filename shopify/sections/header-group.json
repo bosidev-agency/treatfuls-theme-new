@@ -15,7 +15,7 @@
       "type": "announcement-bar",
       "name": "Announcement Bar",
       "settings": {
-        "text": "TREATDAYS 💗 Jetzt anmelden & 20 % sichern!",
+        "text": "💗 Jetzt anmelden und 10 % sichern",
         "font_desktop": 16,
         "font_mobile": 14,
         "klaviyo_signup": true,
