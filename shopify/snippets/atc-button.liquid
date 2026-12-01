@@ -50,12 +50,8 @@
           {% assign has_preorder = true %}
           {% assign pre_order_product = content_product.product %}
         {% endif %}
-        {% if content_product.available == false %}
+        {% if content_product.available == false or content_product.quantity < content_product.inventory_quantity %}
           {% assign is_out_of_stock = true %}
-        {% elsif content_product.inventory_management == 'shopify' and content_product.inventory_policy == 'deny' %}
-          {% if content_product.inventory_quantity < content.quantity.value %}
-            {% assign is_out_of_stock = true %}
-          {% endif %}
         {% endif %}
       {% endfor %}
     {% endif %}
