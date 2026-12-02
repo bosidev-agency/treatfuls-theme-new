@@ -101,27 +101,6 @@
                   {% endunless %}
 
                   {% if product.metafields.custom.product_content != blank %}
-                    {% capture product_content %}
-                      [
-                        {% for content in product.metafields.custom.product_content.value.content.value %}
-                          {
-                            "id": "{{ content.product }}",
-                            "quantity": {{ content.quantity }}
-                          }{% if forloop.last == false %},{% endif %}
-                        {% endfor %}
-                      ]
-                    {% endcapture %}
-                  
-                    <script type="application/json">
-                      {{ product_content }} 
-                    </script>
-
-                    <input
-                      type="hidden"
-                      name="properties[_bundleData]"
-                      value="{{ product_content | escape }}"
-                    >
-
                     {% assign has_preorder = false %}
                     {% assign pre_order_product = nil %}
                     {% assign is_out_of_stock = false %}
@@ -138,8 +117,12 @@
                         {% assign has_preorder = true %}
                         {% assign pre_order_product = content_product.product %}
                       {% endif %}
-                      {% if content_product.available == false or content_product.quantity < content_product.inventory_quantity %}
+                      {% if content_product.available == false %}
                         {% assign is_out_of_stock = true %}
+                      {% elsif content_product.inventory_management == 'shopify' and content_product.inventory_policy == 'deny' %}
+                        {% if content_product.inventory_quantity < content.quantity.value %}
+                          {% assign is_out_of_stock = true %}
+                        {% endif %}
                       {% endif %}
                     {% endfor %}
                   {% endif %}
@@ -233,6 +216,7 @@
                         </button>
                       </div>
                     {%- endif -%}
+                    <div class="error-message hidden"></div>
                     <button
                       class="button product-form__button"
                       type="submit"
