@@ -44,9 +44,9 @@
         "variant_picker_kT8n2P"
       ],
       "custom_css": [
-        ".product-info__rating:not(:has([data-number-of-reviews]:not([data-number-of-reviews=\"0\"]))) {margin-bottom: 0; }",
-        " .product-info__main .product-form__meta-price {margin-bottom: 0; }",
-        " .product-info__title {margin-bottom: 24px; }"
+        ".product-info__rating:not( :has([data-number-of-reviews]:not([data-number-of-reviews=\"0\"])) ) {margin-bottom: 0;}",
+        ".product-info__main .product-form__meta-price {margin-bottom: 0;}",
+        ".product-info__title {margin-bottom: 24px;}"
       ],
       "settings": {
         "sticky_button": true,
@@ -103,7 +103,6 @@
           "1-x-healthier-than-your-last-relationship-weisse-haselnuss-einzel-riegel",
           "sweeter-than-your-ex-kokos-koop",
           "what-the-lemon-zitronen-kuchen-einzel-riegel",
-          "1-x-zimt-riegel-xmas",
           "1-x-lets-go-bananas-bananen-balle-einzel-ball",
           "1-x-piece-of-cake-carrot-balle-einzel-ball",
           "1-x-filled-with-nuts-love-haselnuss-balle-einzel-ball"
@@ -322,6 +321,7 @@
       ],
       "settings": {
         "hide_on_mobile": false,
+        "columns_desktop": 4,
         "title": "Unsere Riegel bieten viele Vorteile",
         "subtitle": "wir verwenden ausschließlich Bio-Zutaten für unsere yummy veganen Rezepturen",
         "button_text": "",

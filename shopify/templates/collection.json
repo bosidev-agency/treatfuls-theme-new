@@ -19,21 +19,21 @@
             "product_title": ""
           }
         },
+        "collection_item_AQhgbG": {
+          "type": "collection_item",
+          "disabled": true,
+          "settings": {
+            "collection": "weihnachten-1",
+            "image": "shopify://shop_images/Kollektionsseite_XMAS_2.png",
+            "collection_title": "Weihnachten 🧑‍🎄"
+          }
+        },
         "collection_item_HBNT6z": {
           "type": "collection_item",
           "settings": {
             "collection": "produkte",
             "image": "shopify://shop_images/Kategorie_Uebersicht_Alle_Produkte.webp",
             "collection_title": "Alle Produkte"
-          }
-        },
-        "collection_item_AQhgbG": {
-          "type": "collection_item",
-          "disabled": true,
-          "settings": {
-            "collection": "vorrat-auffuellen",
-            "image": "shopify://shop_images/OS_Spare.png",
-            "collection_title": "Vorrat auffüllen"
           }
         },
         "collection_item_njphjp": {
@@ -63,8 +63,8 @@
       },
       "block_order": [
         "product_item_4b63Wq",
-        "collection_item_HBNT6z",
         "collection_item_AQhgbG",
+        "collection_item_HBNT6z",
         "collection_item_njphjp",
         "collection_item_LLzRme",
         "collection_item_zt4DCn"
