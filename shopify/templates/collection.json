@@ -21,10 +21,9 @@
         },
         "collection_item_AQhgbG": {
           "type": "collection_item",
-          "disabled": true,
           "settings": {
             "collection": "weihnachten-1",
-            "image": "shopify://shop_images/Kollektionsseite_XMAS_2.png",
+            "image": "shopify://shop_images/Kollektionsseite_XMAS2.png",
             "collection_title": "Weihnachten 🧑‍🎄"
           }
         },

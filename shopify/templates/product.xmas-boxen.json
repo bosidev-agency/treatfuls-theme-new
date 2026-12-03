@@ -69,11 +69,11 @@
         "content_item_EGRbkA": {
           "type": "content_item",
           "settings": {
-            "image": "shopify://shop_images/Small_Human_diaries.jpg",
-            "title": "Better ingredients",
-            "content": "<p>Love Box</p>",
-            "link_text": "treatfuls entdecken",
-            "link_url": "https://treatfuls.com/collections/produkte"
+            "image": "shopify://shop_images/Titelbild_495911d3-c880-40f7-b63d-c60b5f233fd0.webp",
+            "title": "Brownie-Liebe zum Dahinschmelzen",
+            "content": "<p>Schokoladiger Brownie trifft cremige Haselnussfüllung für süße Genussmomente.</p>",
+            "link_text": "Brownie entdecken",
+            "link_url": "shopify://products/brownie-riegel"
           }
         },
         "content_item_H89hhq": {

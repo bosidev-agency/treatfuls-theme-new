@@ -29,11 +29,10 @@
         },
         "collection_item_AQhgbG": {
           "type": "collection_item",
-          "disabled": true,
           "settings": {
-            "collection": "vorrat-auffuellen",
-            "image": "shopify://shop_images/OS_Spare.png",
-            "collection_title": "Vorrat auffüllen"
+            "collection": "weihnachten-1",
+            "image": "shopify://shop_images/Kollektion_Wehnachten.png",
+            "collection_title": "Weihnachten🧑‍🎄"
           }
         },
         "collection_item_njphjp": {
