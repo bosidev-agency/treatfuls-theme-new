@@ -12,13 +12,6 @@
     "product-grid": {
       "type": "featured-collections",
       "blocks": {
-        "product_item_4b63Wq": {
-          "type": "product_item",
-          "settings": {
-            "product": "create-your-own-bundle",
-            "product_title": ""
-          }
-        },
         "collection_item_HBNT6z": {
           "type": "collection_item",
           "settings": {
@@ -27,11 +20,18 @@
             "collection_title": "Alle Produkte"
           }
         },
+        "product_item_4b63Wq": {
+          "type": "product_item",
+          "settings": {
+            "product": "create-your-own-bundle",
+            "product_title": ""
+          }
+        },
         "collection_item_AQhgbG": {
           "type": "collection_item",
           "settings": {
             "collection": "weihnachten-1",
-            "image": "shopify://shop_images/Kollektion_Wehnachten.png",
+            "image": "shopify://shop_images/Kategorie_Uebersicht.webp",
             "collection_title": "Weihnachten🧑‍🎄"
           }
         },
@@ -61,8 +61,8 @@
         }
       },
       "block_order": [
-        "product_item_4b63Wq",
         "collection_item_HBNT6z",
+        "product_item_4b63Wq",
         "collection_item_AQhgbG",
         "collection_item_njphjp",
         "collection_item_LLzRme",

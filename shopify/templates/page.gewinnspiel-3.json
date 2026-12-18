@@ -31,22 +31,34 @@
           "settings": {
             "image": "shopify://shop_images/1_121b3fcb-7a28-4693-8a5f-e6cad3a50bcb.png",
             "image_position": "left",
-            "title": "djnwekjdnkwejnd",
-            "content": "<p>shbxkjnxkqjwnsldqwnmdlewd</p>",
+            "title": "Will ube the lucky one? 💜",
+            "content": "<p>Du hast dir bereits einen unserer Riegel bei dm gesichert? Sweet! Jetzt hast du die Chance, eine unserer exklusiven treatfuls Goodiebags zu gewinnen und deinen Veganuary noch ein bisschen süßer zu machen.</p><p>Füll einfach das untenstehende Formular aus und schon bist du im Lostopf. Good luck!<br/><br/>Gemeinsam mit LOOSH, FOREST GUM, trend !t up, emmi NAIL, SWISS O•PAR, YOGI TEA und Schaebens haben wir eine Goodiebag voller kleiner Highlights für dich gepackt – natürlich dürfen auch deine liebsten treatfuls nicht fehlen!</p>",
             "button_text": "",
-            "button_url": ""
+            "button_url": "",
+            "badge_position": "image",
+            "badge_logo_size": 75,
+            "badge_show_circle": true,
+            "badge_size": 110,
+            "badge_alt": "Erhältlich bei dm",
+            "badge_url": ""
           }
         },
         "image_with_text_9HGmMP": {
           "type": "image_with_text",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/DM_LP.webp",
+            "image": "shopify://shop_images/Goodiebag_DM.png",
             "image_position": "left",
             "title": "Mehr als nur Snacks",
-            "content": "<p>Bei treatfuls geht es nicht einfach nur um Snacks, es geht um kleine Momente, die bleiben. Um Geschmack, der überrascht. Und um Produkte, in die wir richtig viel Zeit, Liebe und Detailarbeit stecken.<br/><br/>Unser Matcha Spread ist genau daraus entstanden: aus der Idee, etwas zu schaffen, das es so noch nicht gab. Als einer der ersten Matcha Spreads überhaupt haben wir lange daran gefeilt, bis er diese unvergleichlich cremigeTextur hatte und genau die Balance, die ihn besonders macht.</p>",
+            "content": "<p>Bei treatfuls geht es nicht einfach nur um Snacks, es geht um kleine Momente, die bleiben. Um Geschmack, der überrascht. Und um Produkte, in die wir richtig viel Zeit, Liebe und Detailarbeit stecken.<br/><br/>Unser Matcha Spread ist genau daraus entstanden: aus der Idee, etwas zu schaffen, das es so noch nicht gab. Als einer der ersten Matcha Spreads überhaupt haben wir lange daran gefeilt, bis er diese unvergleichlich cremigeTextur hatte und genau die Balance, die ihn besonders macht.<br/></p>",
             "button_text": "",
-            "button_url": "shopify://products/valentinstags-black-box-black-box"
+            "button_url": "shopify://products/valentinstags-black-box-black-box",
+            "badge_position": "image",
+            "badge_logo_size": 75,
+            "badge_show_circle": true,
+            "badge_size": 110,
+            "badge_alt": "Erhältlich bei dm",
+            "badge_url": ""
           }
         },
         "image_with_text_TmNGJN": {
@@ -58,7 +70,13 @@
             "title": "Eltern-Lifehack: Snacks, Snacks, Snacks",
             "content": "<p>Jede Mama und jeder Papa weiß, dass ohne Snacks gar nichts geht. Auch keine Fahrt mit dem Lastenrad. Deshalb fühlte sich die Zusammenarbeit von Dolly, treatfuls und dm einfach von Anfang an ideal an. Gesunde Inhaltsstoffe, richtig guter Geschmack, frische Luft und Bewegung, das ist 100% Alltagsglück.</p>",
             "button_text": "Jetzt Dolly probefahren!",
-            "button_url": "https://dolly-bikes.com/de/?utm_source=treatfuls&utm_medium=landingpage&utm_campaign=treatfuls_lp&utm_content=mid_home_cta"
+            "button_url": "https://dolly-bikes.com/de/?utm_source=treatfuls&utm_medium=landingpage&utm_campaign=treatfuls_lp&utm_content=mid_home_cta",
+            "badge_position": "image",
+            "badge_logo_size": 75,
+            "badge_show_circle": true,
+            "badge_size": 110,
+            "badge_alt": "Erhältlich bei dm",
+            "badge_url": ""
           }
         }
       },
@@ -158,6 +176,7 @@
         "item_NhyCtd",
         "item_KYnJNE"
       ],
+      "disabled": true,
       "name": "Multicolumn",
       "settings": {
         "heading": "So einfach gehts",
@@ -213,6 +232,7 @@
             "raffle_input_street": {
               "type": "raffle-input",
               "name": "Straße & Hausnummer",
+              "disabled": true,
               "settings": {
                 "type": "text",
                 "label": "Straße (von dem Rewe Markt)",
@@ -226,6 +246,7 @@
             "raffle_input_plz": {
               "type": "raffle-input",
               "name": "PLZ",
+              "disabled": true,
               "settings": {
                 "type": "text",
                 "label": "PLZ (von dem REWE Markt)",
@@ -239,6 +260,7 @@
             "raffle_input_ort": {
               "type": "raffle-input",
               "name": "Ort",
+              "disabled": true,
               "settings": {
                 "type": "text",
                 "label": "Ort (von dem REWE Markt )",
@@ -255,20 +277,6 @@
             "raffle_input_plz",
             "raffle_input_ort"
           ]
-        },
-        "raffle_upload_kassenbon": {
-          "type": "file-upload",
-          "name": "File upload",
-          "settings": {
-            "label": "Bild von treatfuls im Rewe Markt",
-            "field_name": "Bild von treatfuls im Rewe Markt",
-            "help_text": "Nur eine Datei kann hochgeladen werden. Folgende Formate werden akzeptiert: *.jpg, *.png, *.pdf, *.tiff und *.heic/*.heif.",
-            "error_message": "Bitte laden Sie einen Kassenbon hoch.",
-            "required": true,
-            "pubkey": "23bca10dd5e001cdf6bc",
-            "cdn_cname": "https://1lsd38ii4v.ucarecd.net/"
-          },
-          "blocks": {}
         },
         "group_name": {
           "type": "group",
@@ -290,7 +298,7 @@
               "name": "Anrede",
               "settings": {
                 "label": "Deine Anrede",
-                "field_name": "Anrede Kunde",
+                "field_name": "Anrede",
                 "required": true
               },
               "blocks": {
@@ -330,9 +338,9 @@
               "name": "Vorname",
               "settings": {
                 "type": "vorname",
-                "label": "Deinen Vorname",
-                "placeholder": "Deinen Vorname",
-                "field_name": "Deinen Vorname",
+                "label": "Vorname",
+                "placeholder": "Vorname",
+                "field_name": "Vorname",
                 "autocomplete": "given-name",
                 "required": true
               },
@@ -343,9 +351,9 @@
               "name": "Nachname",
               "settings": {
                 "type": "nachname",
-                "label": "Deinen Nachname",
-                "placeholder": "Deinen Nachname",
-                "field_name": "Deinen Nachname",
+                "label": "Nachname",
+                "placeholder": "Nachname",
+                "field_name": "Nachname",
                 "autocomplete": "family-name",
                 "required": true
               },
@@ -378,9 +386,9 @@
               "name": "Straße & Hausnummer",
               "settings": {
                 "type": "text",
-                "label": "Deine Adresse",
-                "placeholder": "Deine Adresse",
-                "field_name": "Deine Adresse",
+                "label": "Adresse",
+                "placeholder": "Adresse",
+                "field_name": "Adresse",
                 "autocomplete": "street-address",
                 "required": true
               },
@@ -391,9 +399,9 @@
               "name": "PLZ",
               "settings": {
                 "type": "text",
-                "label": "Deine PLZ",
-                "placeholder": "Deine PLZ",
-                "field_name": "Deine PLZ",
+                "label": "PLZ",
+                "placeholder": "PLZ",
+                "field_name": "PLZ",
                 "autocomplete": "postal-code",
                 "required": true
               },
@@ -404,9 +412,9 @@
               "name": "Ort",
               "settings": {
                 "type": "text",
-                "label": "Dein Wohnort",
-                "placeholder": "Dein Wohnort",
-                "field_name": "Dein Ort",
+                "label": "Wohnort",
+                "placeholder": "Wohnort",
+                "field_name": "Wohnort",
                 "autocomplete": "address-level2",
                 "required": true
               },
@@ -424,11 +432,25 @@
           "name": "E-Mail",
           "settings": {
             "type": "email",
-            "label": "Deine E-Mail Adresse",
-            "placeholder": "Deine E-Mail",
-            "field_name": "Deine E-Mail",
+            "label": "E-Mail Adresse",
+            "placeholder": "E-Mail Adresse",
+            "field_name": "E-Mail Adresse",
             "autocomplete": "email",
             "required": true
+          },
+          "blocks": {}
+        },
+        "raffle_upload_kassenbon": {
+          "type": "file-upload",
+          "name": "File upload",
+          "settings": {
+            "label": "Kassenbon von dm",
+            "field_name": "Kassenbon von dm",
+            "help_text": "Nur eine Datei kann hochgeladen werden. Folgende Formate werden akzeptiert: *.jpg, *.png, *.pdf, *.tiff und *.heic/*.heif.",
+            "error_message": "Bitte laden Sie einen Kassenbon hoch.",
+            "required": true,
+            "pubkey": "23bca10dd5e001cdf6bc",
+            "cdn_cname": "https://1lsd38ii4v.ucarecd.net/"
           },
           "blocks": {}
         },
@@ -628,12 +650,12 @@
           "type": "raffle-consent",
           "name": "AGB",
           "settings": {
-            "label": "* Ich habe die {terms} und die {privacy} gelesen und bin damit einverstanden, dass meine Daten zur Durchführung der Aktion „REWE Schnitzeljagt\" verarbeitet werden.",
+            "label": "* Ich habe die {terms} und die {privacy} gelesen und bin damit einverstanden, dass meine Daten zur Durchführung der Aktion verarbeitet werden.",
             "field_name": "AGB Akzeptiert",
             "terms_link_text": "Teilnahmebedingungen",
             "privacy_link_text": "Datenschutzerklärung",
-            "legal_text": "<h6>1. Veranstalter</h6><h6>snacks with benefits GmbH (treatfuls), Birkenstraße 23, 40233 Düsseldorf, Deutschland, E-Mail: <a href=\"mailto:hey@treatfuls.com\">hey@treatfuls.com</a></h6><h6>2. Art der Aktion</h6><h6>Bei dieser Aktion handelt es sich nicht um ein Gewinnspiel und nicht um eine Verlosung. Jede Person, die die Teilnahmevoraussetzungen (Ziffer 4) vollständig erfüllt, erhält die Belohnung nach Ziffer 6. Es findet kein Losverfahren und keine Auswahl statt.</h6><h6>Gilt nur, solange die Menge der Mystery Boxen nicht begrenzt wird – siehe Abschnitt D im Prüfhinweis-Dokument.</h6><h6>3. Teilnahmeberechtigung</h6><h6>Teilnahmeberechtigt sind natürliche Personen mit Wohnsitz in Deutschland, die das 18. Lebensjahr vollendet haben. Mitarbeitende von treatfuls sowie deren Angehörige sind ausgeschlossen.</h6><h6>4. Teilnahmezeitraum und Voraussetzungen</h6><h6>Die Aktion läuft vom 10.09.2026 bis zum 10.10.2026. Für eine gültige Teilnahme muss die teilnehmende Person über das Formular:</h6><ol><li><h6>ein Foto einreichen, das treatfuls-Produkte sichtbar in einer <strong>echten, aktuell betriebenen REWE-Filiale</strong> zeigt (kein Fotomontage, kein Renderbild, kein Bild aus dem Internet). <strong>Ohne Foto ist keine Teilnahme möglich.</strong></h6></li><li><h6>die vollständige, korrekte Adresse dieser REWE-Filiale angeben; sie muss zu einem real existierenden Markt gehören und zum eingereichten Foto passen.</h6></li><li><h6>die persönlichen Daten vollständig und wahrheitsgemäß angeben.</h6></li></ol><h6>treatfuls prüft jede Teilnahme auf Plausibilität, insbesondere ob Filiale und Foto zusammenpassen.</h6><h6>5. Mehrfachteilnahme und Anzahl der Belohnungen</h6><h6>Teilnahme in mehreren Filialen ist möglich; mehrere Meldungen zur selben Filiale zählen als eine Teilnahme. Unabhängig von der Anzahl gültiger Teilnahmen erhält jede Person <strong>maximal eine</strong> Mystery Box.</h6><h6>6. Belohnung, Versand, kein Ersatz</h6><h6>Bei erfüllten Voraussetzungen wird automatisch im Oktober 2026 eine kostenlose Mystery Box mit einer neuen, noch nicht veröffentlichten Sorte versendet – ohne gesonderte Bestellung. Versand nur innerhalb Deutschlands, ein genauer Tag wird nicht zugesichert.</h6><h6>Maßgeblich sind ausschließlich die im Formular angegebenen Daten. treatfuls prüft oder korrigiert fehlerhafte Adress- oder Kontaktangaben nicht. Kommt die Box wegen falscher Angaben nicht an, geht das zulasten der teilnehmenden Person; kein Anspruch auf erneuten Versand oder Ersatz.</h6><h6>Eine Barauszahlung oder anderweitige Ersatzleistung ist ausgeschlossen.</h6><h6>7. Ausschluss bei Missbrauch</h6><h6>Ausgeschlossen werden Personen mit falschen Angaben, gefälschten/fremden Fotos oder sonstigem Missbrauch. treatfuls kann die Teilnahme nachträglich für ungültig erklären und eine bereits versendete Box zurückfordern.</h6><h6>8. Vorbehalt bei Lieferengpässen</h6><h6>Bei Produktions- oder Lieferengpässen, die treatfuls nicht zu vertreten hat, kann der Versand verschoben oder die Sorte durch eine gleichwertige ersetzt werden.</h6><h6>9. Haftung</h6><h6>treatfuls haftet unbeschränkt für Vorsatz, grobe Fahrlässigkeit, nach dem Produkthaftungsgesetz sowie bei Verletzung von Leben, Körper oder Gesundheit; im Übrigen nur bei Verletzung wesentlicher Vertragspflichten, begrenzt auf den vorhersehbaren Schaden. </h6><h6>10. Änderung/Beendigung, Schlussbestimmungen</h6><h6>treatfuls kann die Aktion aus wichtigem Grund vorzeitig beenden oder die Bedingungen anpassen; bereits erfüllte Teilnahmen bleiben unberührt. Es gilt deutsches Recht, soweit gesetzlich zulässig; zwingende Verbraucherschutzrechte bleiben unberührt.</h6><h6>11. Datenschutz</h6><h6>Informationen zur Datenverarbeitung findest du in unserer Datenschutzerklärung (Ergänzung zur Aktion \"REWE Schnitzeljagd\").</h6><h6>12. Kontakt</h6><h6><a href=\"mailto:hey@treatfuls.com\">hey@treatfuls.com</a></h6>",
-            "privacy_policy": "<p>1. Allgemeine Hinweise </p><p>Soweit nachstehend keine anderen Angaben gemacht werden, ist die Bereitstellung deiner personenbezogenen Daten weder gesetzlich noch vertraglich vorgeschrieben und nicht für einen Vertragsabschluss erforderlich. Du bist zur Bereitstellung der Daten nicht verpflichtet. Eine Nichtbereitstellung hat grundsätzlich keine negativen Folgen. Dies gilt nur, soweit bei den nachfolgenden Verarbeitungsvorgängen keine anderweitige Angabe gemacht wird.</p><p>„Personenbezogene Daten“ sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen.<br/><br/></p><p>2. Verantwortlicher</p><p>Verantwortlicher für die Datenverarbeitung ist:</p><p>snacks with benefits GmbH<br/>Birkenstraße 23<br/>40233 Düsseldorf<br/>Deutschland</p><p>E-Mail: <a href=\"mailto:hey@treatfuls.com\"><span style=\"text-decoration:underline\">hey@treatfuls.com</span><br/><br/></a></p><p>3. Zugriffsdaten und Server-Logfiles</p><p>Du kannst unsere Website besuchen, ohne Angaben zu deiner Person zu machen.</p><p>Bei jedem Zugriff auf unsere Website werden durch unseren Webhoster bzw. IT-Dienstleister Nutzungsdaten durch deinen Internetbrowser übermittelt und in sogenannten Server-Logfiles gespeichert. Zu diesen Daten gehören insbesondere:</p><ul><li>Name der aufgerufenen Seite</li><li>Datum und Uhrzeit des Zugriffs</li><li>IP-Adresse</li><li>übertragene Datenmenge</li><li>anfragender Provider</li><li>verwendeter Browser und Betriebssystem</li></ul><p>Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO aus unserem überwiegenden berechtigten Interesse an der Gewährleistung eines störungsfreien Betriebs unserer Website sowie zur Verbesserung unseres Angebots.</p><p>Die Server-Logfiles werden regelmäßig gelöscht, spätestens nach [❓ bitte bestätigen: z. B. 7 oder 14 Tagen].</p><p>Datenübermittlung in Drittländer</p><p>Deine Daten können dabei gegebenenfalls in Drittstaaten außerhalb der Europäischen Union übermittelt werden. Sofern für das jeweilige Drittland ein Angemessenheitsbeschluss der EU-Kommission besteht, erfolgt die Übermittlung auf dieser Grundlage.<br/>Soweit kein Angemessenheitsbeschluss vorliegt (z. B. bei Übermittlungen in die USA), stützen wir die Datenübermittlung auf Standardvertragsklauseln gemäß Art. 46 DSGVO.<br/><br/></p><p>4. Kontaktaufnahme per E-Mail</p><p>Wenn du per E-Mail initiativ mit uns in Kontakt trittst, erheben wir die von dir mitgeteilten personenbezogenen Daten (z. B. Name, E-Mail-Adresse, Inhalt der Nachricht) ausschließlich zum Zweck der Bearbeitung und Beantwortung deiner Anfrage.</p><ul><li>Dient die Kontaktaufnahme der Durchführung vorvertraglicher Maßnahmen oder betrifft sie einen bestehenden Vertrag, erfolgt die Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO.</li><li>Erfolgt die Kontaktaufnahme aus anderen Gründen, erfolgt die Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Bearbeitung der Anfrage).</li></ul><p>Du hast in diesem Fall das Recht, der Verarbeitung deiner personenbezogenen Daten aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit zu widersprechen.</p><p>Deine Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet wurde und keine gesetzlichen Aufbewahrungspflichten bestehen, sofern du nicht ausdrücklich in eine weitergehende Verarbeitung eingewilligt hast.’<br/><br/></p><p>5. Gewinnspiele</p><p>Im Rahmen von Gewinnspielen verarbeiten wir personenbezogene Daten der teilnehmenden Personen.</p><p>Verarbeitete Daten</p><ul><li>Anrede</li><li>Vor- und Nachname</li><li>E-Mail-Adresse</li><li>Postanschrift</li><li>hochgeladener Kaufnachweis (z. B. Kassenbon)</li><li>Datum und Uhrzeit der Teilnahme</li></ul><p>Zwecke der Verarbeitung</p><ul><li>Durchführung und Organisation des Gewinnspiels</li><li>Prüfung der Teilnahmeberechtigung</li><li>Ermittlung und Benachrichtigung der Gewinner:innen</li><li>Übergabe oder Versand der Gewinne</li><li>Bearbeitung von Rückfragen</li></ul><p>Rechtsgrundlagen</p><ul><li>Art. 6 Abs. 1 lit. b DSGVO (Durchführung des Gewinnspiels)</li><li>Art. 6 Abs. 1 lit. a DSGVO (Einwilligung, z. B. für Marketingzwecke)</li></ul><p>Weitere Informationen finden sich in den jeweiligen Teilnahmebedingungen des Gewinnspiels.<br/><br/>6. Aktion \"REWE Schnitzeljagd\"<br/><br/>Im Rahmen dieser Aktion verarbeiten wir folgende Daten der teilnehmenden Personen: Anrede, Vor- und Nachname, Straße und Hausnummer, PLZ und Wohnort, E-Mail-Adresse, die von dir angegebene REWE-Filialadresse sowie das von dir hochgeladene Foto.<br/><br/>Zweck: Prüfung der Teilnahmevoraussetzungen und Versand der Mystery Box.<br/><br/>Rechtsgrundlagen: Art. 6 Abs. 1 lit. b DSGVO (Erfüllung der im Rahmen der Aktion gegenüber dir bestehenden Pflichten) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Prüfung und Missbrauchsvermeidung).<br/><br/>Das hochgeladene Foto wird zur Prüfung deiner Teilnahmeberechtigung verwendet. treatfuls kann dein Foto zusätzlich auf seinen Social-Media-Kanälen veröffentlichen. Diese Einwilligung ist freiwillig, für die Teilnahme an der Aktion nicht erforderlich und kann jederzeit mit Wirkung für die Zukunft widerrufen werden, z. B. per E-Mail an <a href=\"mailto:customerlove@treatfuls.com\" target=\"_blank\">customerlove@treatfuls.com</a><br/><br/>Deine E-Mail-Adresse wird nicht werblich genutzt, es sei denn, du hast hierfür gesondert eingewilligt.<br/><br/>Der Versanddienstleister ist DHL. Für den Versand der Mysterybox werden die hierfür erforderlichen personenbezogenen Daten, insbesondere Vorname, Nachname und Adresse, an DHL weitergegeben.<br/><br/>Speicherdauer: bis zur Durchführung und Abwicklung der Aktion, spätestens 01.11.2026 nach Aktionsende, soweit keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p><p>7. Newsletter und Marketingkommunikation</p><p>Wenn du dich für unseren Newsletter anmeldest oder im Rahmen eines Gewinnspiels in den Erhalt von Marketing-E-Mails einwilligst, verarbeiten wir deine personenbezogenen Daten zum Zweck der Zusendung von Informationen, Angeboten und Neuigkeiten von treatfuls.</p><p>Der Versand erfolgt ausschließlich auf Grundlage deiner ausdrücklichen Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO im Double-Opt-in-Verfahren.</p><p>Du kannst deine Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, z. B. über den Abmeldelink in jeder E-Mail oder per Nachricht an gewinnspiel@treatfuls.com</p><p>8. Cookies und Einwilligungsmanagement</p><p>Unsere Website verwendet Cookies und ähnliche Technologien.</p><p>Notwendige Cookies</p><p>Diese sind erforderlich, um die grundlegenden Funktionen der Website sicherzustellen.<br/>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO sowie § 25 Abs. 2 TDDDG.</p><p>Optionale Cookies (Tracking / Marketing)</p><p>Optionale Cookies werden nur gesetzt, wenn du über unser Cookie-Banner ausdrücklich eingewilligt hast.<br/>Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO sowie § 25 Abs. 1 TDDDG.</p><p>Du kannst deine Einwilligung jederzeit über die Cookie-Einstellungen widerrufen.</p><p>9. Social Media</p><p>Wir unterhalten Onlinepräsenzen auf sozialen Netzwerken (z. B. Instagram, TikTok).<br/>Beim Besuch unserer Social-Media-Seiten gelten die Datenschutzbestimmungen der jeweiligen Plattformen. Teilweise besteht eine gemeinsame Verantwortlichkeit gemäß Art. 26 DSGVO.<em><br/><br/></em></p><p>10. Speicherdauer</p><p>Wir speichern personenbezogene Daten nur so lange, wie dies für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.<br/><br/></p><p>11. Rechte der betroffenen Personen</p><p>Du hast insbesondere folgende Rechte:</p><ul><li>Auskunft (Art. 15 DSGVO)</li><li>Berichtigung (Art. 16 DSGVO)</li><li>Löschung (Art. 17 DSGVO)</li><li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li><li>Datenübertragbarkeit (Art. 20 DSGVO)</li><li>Widerspruch gegen bestimmte Verarbeitungen (Art. 21 DSGVO)</li></ul><p>12. Beschwerderecht</p><p>Du hast das Recht, dich bei einer zuständigen Datenschutzaufsichtsbehörde zu beschweren.</p>",
+            "legal_text": "<h6>1. Veranstalter</h6><h6>snacks with benefits GmbH (treatfuls), Birkenstraße 23, 40233 Düsseldorf, Deutschland, E-Mail: <a href=\"mailto:hey@treatfuls.com\">hey@treatfuls.com</a></h6><h6>2. Art der Aktion</h6><h6>Bei dieser Aktion handelt es sich nicht um ein Gewinnspiel und nicht um eine Verlosung. Jede Person, die die Teilnahmevoraussetzungen (Ziffer 4) vollständig erfüllt, erhält die Belohnung nach Ziffer 6. Es findet kein Losverfahren und keine Auswahl statt.</h6><h6>Gilt nur, solange die Menge der Mystery Boxen nicht begrenzt wird – siehe Abschnitt D im Prüfhinweis-Dokument.</h6><h6>3. Teilnahmeberechtigung</h6><h6>Teilnahmeberechtigt sind natürliche Personen mit Wohnsitz in Deutschland, die das 18. Lebensjahr vollendet haben. Mitarbeitende von treatfuls sowie deren Angehörige sind ausgeschlossen.</h6><h6>4. Teilnahmezeitraum und Voraussetzungen</h6><h6>Die Aktion läuft vom 10.09.2026 bis zum 10.10.2026. Für eine gültige Teilnahme muss die teilnehmende Person über das Formular:</h6><ol><li><h6>ein Foto einreichen, das treatfuls-Produkte sichtbar in einer <strong>echten, aktuell betriebenen REWE-Filiale</strong> zeigt (kein Fotomontage, kein Renderbild, kein Bild aus dem Internet). <strong>Ohne Foto ist keine Teilnahme möglich.</strong></h6></li><li><h6>die vollständige, korrekte Adresse dieser REWE-Filiale angeben; sie muss zu einem real existierenden Markt gehören und zum eingereichten Foto passen.</h6></li><li><h6>die persönlichen Daten vollständig und wahrheitsgemäß angeben.</h6></li></ol><h6>treatfuls prüft jede Teilnahme auf Plausibilität, insbesondere ob Filiale und Foto zusammenpassen.</h6><h6>5. Mehrfachteilnahme und Anzahl der Belohnungen</h6><h6>Teilnahme in mehreren Filialen ist möglich; mehrere Meldungen zur selben Filiale zählen als eine Teilnahme. Unabhängig von der Anzahl gültiger Teilnahmen erhält jede Person <strong>maximal eine</strong> Mystery Box.</h6><h6>6. Belohnung, Versand, kein Ersatz</h6><h6>Bei erfüllten Voraussetzungen wird automatisch im Oktober 2026 eine kostenlose Mystery Box mit einer neuen, noch nicht veröffentlichten Sorte versendet – ohne gesonderte Bestellung. Versand nur innerhalb Deutschlands, ein genauer Tag wird nicht zugesichert.</h6><h6>Maßgeblich sind ausschließlich die im Formular angegebenen Daten. treatfuls prüft oder korrigiert fehlerhafte Adress- oder Kontaktangaben nicht. Kommt die Box wegen falscher Angaben nicht an, geht das zulasten der teilnehmenden Person; kein Anspruch auf erneuten Versand oder Ersatz.</h6><h6>Eine Barauszahlung oder anderweitige Ersatzleistung ist ausgeschlossen.</h6><h6>7. Ausschluss bei Missbrauch</h6><h6>Ausgeschlossen werden Personen mit falschen Angaben, gefälschten/fremden Fotos oder sonstigem Missbrauch. treatfuls kann die Teilnahme nachträglich für ungültig erklären und eine bereits versendete Box zurückfordern.</h6><h6>8. Vorbehalt bei Lieferengpässen</h6><h6>Bei Produktions- oder Lieferengpässen, die treatfuls nicht zu vertreten hat, kann der Versand verschoben oder die Sorte durch eine gleichwertige ersetzt werden.</h6><h6>9. Haftung</h6><h6>treatfuls haftet unbeschränkt für Vorsatz, grobe Fahrlässigkeit, nach dem Produkthaftungsgesetz sowie bei Verletzung von Leben, Körper oder Gesundheit; im Übrigen nur bei Verletzung wesentlicher Vertragspflichten, begrenzt auf den vorhersehbaren Schaden.&nbsp;</h6><h6>10. Änderung/Beendigung, Schlussbestimmungen</h6><h6>treatfuls kann die Aktion aus wichtigem Grund vorzeitig beenden oder die Bedingungen anpassen; bereits erfüllte Teilnahmen bleiben unberührt. Es gilt deutsches Recht, soweit gesetzlich zulässig; zwingende Verbraucherschutzrechte bleiben unberührt.</h6><h6>11. Datenschutz</h6><h6>Informationen zur Datenverarbeitung findest du in unserer Datenschutzerklärung (Ergänzung zur Aktion \"REWE Schnitzeljagd\").</h6><h6>12. Kontakt</h6><h6><a href=\"mailto:hey@treatfuls.com\">hey@treatfuls.com</a></h6>",
+            "privacy_policy": "<p>1. Allgemeine Hinweise&nbsp;</p><p>Soweit nachstehend keine anderen Angaben gemacht werden, ist die Bereitstellung deiner personenbezogenen Daten weder gesetzlich noch vertraglich vorgeschrieben und nicht für einen Vertragsabschluss erforderlich. Du bist zur Bereitstellung der Daten nicht verpflichtet. Eine Nichtbereitstellung hat grundsätzlich keine negativen Folgen. Dies gilt nur, soweit bei den nachfolgenden Verarbeitungsvorgängen keine anderweitige Angabe gemacht wird.</p><p>„Personenbezogene Daten“ sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen.<br/><br/></p><p>2. Verantwortlicher</p><p>Verantwortlicher für die Datenverarbeitung ist:</p><p>snacks with benefits GmbH<br/>Birkenstraße 23<br/>40233 Düsseldorf<br/>Deutschland</p><p>E-Mail: <a href=\"mailto:hey@treatfuls.com\"><span style=\"text-decoration:underline\">hey@treatfuls.com</span><br/><br/></a></p><p>3. Zugriffsdaten und Server-Logfiles</p><p>Du kannst unsere Website besuchen, ohne Angaben zu deiner Person zu machen.</p><p>Bei jedem Zugriff auf unsere Website werden durch unseren Webhoster bzw. IT-Dienstleister Nutzungsdaten durch deinen Internetbrowser übermittelt und in sogenannten Server-Logfiles gespeichert. Zu diesen Daten gehören insbesondere:</p><ul><li>Name der aufgerufenen Seite</li><li>Datum und Uhrzeit des Zugriffs</li><li>IP-Adresse</li><li>übertragene Datenmenge</li><li>anfragender Provider</li><li>verwendeter Browser und Betriebssystem</li></ul><p>Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO aus unserem überwiegenden berechtigten Interesse an der Gewährleistung eines störungsfreien Betriebs unserer Website sowie zur Verbesserung unseres Angebots.</p><p>Die Server-Logfiles werden regelmäßig gelöscht, spätestens nach [❓ bitte bestätigen: z. B. 7 oder 14 Tagen].</p><p>Datenübermittlung in Drittländer</p><p>Deine Daten können dabei gegebenenfalls in Drittstaaten außerhalb der Europäischen Union übermittelt werden. Sofern für das jeweilige Drittland ein Angemessenheitsbeschluss der EU-Kommission besteht, erfolgt die Übermittlung auf dieser Grundlage.<br/>Soweit kein Angemessenheitsbeschluss vorliegt (z. B. bei Übermittlungen in die USA), stützen wir die Datenübermittlung auf Standardvertragsklauseln gemäß Art. 46 DSGVO.<br/><br/></p><p>4. Kontaktaufnahme per E-Mail</p><p>Wenn du per E-Mail initiativ mit uns in Kontakt trittst, erheben wir die von dir mitgeteilten personenbezogenen Daten (z. B. Name, E-Mail-Adresse, Inhalt der Nachricht) ausschließlich zum Zweck der Bearbeitung und Beantwortung deiner Anfrage.</p><ul><li>Dient die Kontaktaufnahme der Durchführung vorvertraglicher Maßnahmen oder betrifft sie einen bestehenden Vertrag, erfolgt die Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO.</li><li>Erfolgt die Kontaktaufnahme aus anderen Gründen, erfolgt die Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Bearbeitung der Anfrage).</li></ul><p>Du hast in diesem Fall das Recht, der Verarbeitung deiner personenbezogenen Daten aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit zu widersprechen.</p><p>Deine Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet wurde und keine gesetzlichen Aufbewahrungspflichten bestehen, sofern du nicht ausdrücklich in eine weitergehende Verarbeitung eingewilligt hast.’<br/><br/></p><p>5. Gewinnspiele</p><p>Im Rahmen von Gewinnspielen verarbeiten wir personenbezogene Daten der teilnehmenden Personen.</p><p>Verarbeitete Daten</p><ul><li>Anrede</li><li>Vor- und Nachname</li><li>E-Mail-Adresse</li><li>Postanschrift</li><li>hochgeladener Kaufnachweis (z. B. Kassenbon)</li><li>Datum und Uhrzeit der Teilnahme</li></ul><p>Zwecke der Verarbeitung</p><ul><li>Durchführung und Organisation des Gewinnspiels</li><li>Prüfung der Teilnahmeberechtigung</li><li>Ermittlung und Benachrichtigung der Gewinner:innen</li><li>Übergabe oder Versand der Gewinne</li><li>Bearbeitung von Rückfragen</li></ul><p>Rechtsgrundlagen</p><ul><li>Art. 6 Abs. 1 lit. b DSGVO (Durchführung des Gewinnspiels)</li><li>Art. 6 Abs. 1 lit. a DSGVO (Einwilligung, z. B. für Marketingzwecke)</li></ul><p>Weitere Informationen finden sich in den jeweiligen Teilnahmebedingungen des Gewinnspiels.<br/><br/>6. Aktion \"REWE Schnitzeljagd\"<br/><br/>Im Rahmen dieser Aktion verarbeiten wir folgende Daten der teilnehmenden Personen: Anrede, Vor- und Nachname, Straße und Hausnummer, PLZ und Wohnort, E-Mail-Adresse, die von dir angegebene REWE-Filialadresse sowie das von dir hochgeladene Foto.<br/><br/>Zweck: Prüfung der Teilnahmevoraussetzungen und Versand der Mystery Box.<br/><br/>Rechtsgrundlagen: Art. 6 Abs. 1 lit. b DSGVO (Erfüllung der im Rahmen der Aktion gegenüber dir bestehenden Pflichten) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Prüfung und Missbrauchsvermeidung).<br/><br/>Das hochgeladene Foto wird zur Prüfung deiner Teilnahmeberechtigung verwendet. treatfuls kann dein Foto zusätzlich auf seinen Social-Media-Kanälen veröffentlichen. Diese Einwilligung ist freiwillig, für die Teilnahme an der Aktion nicht erforderlich und kann jederzeit mit Wirkung für die Zukunft widerrufen werden, z. B. per E-Mail an <a href=\"mailto:customerlove@treatfuls.com\" target=\"_blank\">customerlove@treatfuls.com</a><br/><br/>Deine E-Mail-Adresse wird nicht werblich genutzt, es sei denn, du hast hierfür gesondert eingewilligt.<br/><br/>Der Versanddienstleister ist DHL. Für den Versand der Mysterybox werden die hierfür erforderlichen personenbezogenen Daten, insbesondere Vorname, Nachname und Adresse, an DHL weitergegeben.<br/><br/>Speicherdauer: bis zur Durchführung und Abwicklung der Aktion, spätestens 01.11.2026 nach Aktionsende, soweit keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p><p>7. Newsletter und Marketingkommunikation</p><p>Wenn du dich für unseren Newsletter anmeldest oder im Rahmen eines Gewinnspiels in den Erhalt von Marketing-E-Mails einwilligst, verarbeiten wir deine personenbezogenen Daten zum Zweck der Zusendung von Informationen, Angeboten und Neuigkeiten von treatfuls.</p><p>Der Versand erfolgt ausschließlich auf Grundlage deiner ausdrücklichen Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO im Double-Opt-in-Verfahren.</p><p>Du kannst deine Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, z. B. über den Abmeldelink in jeder E-Mail oder per Nachricht an gewinnspiel@treatfuls.com</p><p>8. Cookies und Einwilligungsmanagement</p><p>Unsere Website verwendet Cookies und ähnliche Technologien.</p><p>Notwendige Cookies</p><p>Diese sind erforderlich, um die grundlegenden Funktionen der Website sicherzustellen.<br/>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO sowie § 25 Abs. 2 TDDDG.</p><p>Optionale Cookies (Tracking / Marketing)</p><p>Optionale Cookies werden nur gesetzt, wenn du über unser Cookie-Banner ausdrücklich eingewilligt hast.<br/>Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO sowie § 25 Abs. 1 TDDDG.</p><p>Du kannst deine Einwilligung jederzeit über die Cookie-Einstellungen widerrufen.</p><p>9. Social Media</p><p>Wir unterhalten Onlinepräsenzen auf sozialen Netzwerken (z. B. Instagram, TikTok).<br/>Beim Besuch unserer Social-Media-Seiten gelten die Datenschutzbestimmungen der jeweiligen Plattformen. Teilweise besteht eine gemeinsame Verantwortlichkeit gemäß Art. 26 DSGVO.<em><br/><br/></em></p><p>10. Speicherdauer</p><p>Wir speichern personenbezogene Daten nur so lange, wie dies für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.<br/><br/></p><p>11. Rechte der betroffenen Personen</p><p>Du hast insbesondere folgende Rechte:</p><ul><li>Auskunft (Art. 15 DSGVO)</li><li>Berichtigung (Art. 16 DSGVO)</li><li>Löschung (Art. 17 DSGVO)</li><li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li><li>Datenübertragbarkeit (Art. 20 DSGVO)</li><li>Widerspruch gegen bestimmte Verarbeitungen (Art. 21 DSGVO)</li></ul><p>12. Beschwerderecht</p><p>Du hast das Recht, dich bei einer zuständigen Datenschutzaufsichtsbehörde zu beschweren.</p>",
             "required": true,
             "checked": false
           },
@@ -657,10 +679,10 @@
       },
       "block_order": [
         "group_address",
-        "raffle_upload_kassenbon",
         "group_name",
         "group_xNFmXF",
         "raffle_input_email",
+        "raffle_upload_kassenbon",
         "raffle_question_1",
         "raffle_question_2",
         "raffle_input_frage3",
@@ -674,12 +696,12 @@
         "button_text": "Jetzt teilnehmen",
         "button_position": "center",
         "klaviyo_list_id": "",
-        "google_sheet_id": "1-ypNWGQvP7-eIsLMI1TTjJSCC4ENyUPQidz2vICV57w",
-        "google_sheet_name": "Schnitzeljagt Rewe",
+        "google_sheet_id": "13mMUx9S5NBDEFX1O0mIGtg-qAJ4slT5A94l5FK-R6zs",
+        "google_sheet_name": "GOODIEBAG GEWINNSPIEL",
         "post_success_title": "Danke für deine Teilnahme! 💛",
-        "post_success_content": "<p>Mission erfüllt. 🕵️‍♀️🍫<br/>Du hast deinen REWE gefunden, damit bist du offiziell bei unserer <strong>treatfuls Schnitzeljagd</strong> dabei.</p><p>Und jetzt kommt der beste Teil:<br/><strong>Im Oktober schicken wir dir automatisch eine treatfuls Mysterybox nach Hause.</strong> 🎁</p><p>Was drin ist? Verraten wir natürlich noch nicht. 👀<br/>Nur so viel: Dich erwartet eine <strong>brandneue Sorte, die bisher noch niemand kennt.</strong></p><p>Danke, dass du uns beim Aufspüren unserer treatfuls REWE-Spots hilfst. 💌</p>",
+        "post_success_content": "<p>wir losen am 31 Jauar aus danke für deine Teilnahme, jeder Bon zählt&nbsp;</p>",
         "post_success_anchor": "",
-        "background_color": "#b4add4",
+        "background_color": "#814d81",
         "accent_color": "#b4add4",
         "hover_color": "#f3587f"
       }
@@ -726,7 +748,7 @@
         "image_yc6Ny6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/Ube_Schaum.png",
+            "image": "shopify://shop_images/Goodiebag_DM.png",
             "content": "",
             "content_position_y": 50,
             "content_position_x": 50,
@@ -769,11 +791,11 @@
       "name": "Image Gallery Grid (24-cell)",
       "settings": {
         "product": "1-x-cute-but-nuts-spread-haselnuss-einzel-spread",
-        "heading": "December just got a whole lot sweeter! 🍫",
+        "heading": "New year, same sweet cravings. 🌱",
         "show_atc_button": false,
         "grid_container_quantity": "1",
-        "background_color": "#814d81",
-        "accent_color": "#ceb0d1",
+        "background_color": "#b4add4",
+        "accent_color": "#814d81",
         "hover_color": "#814d81",
         "popup_background_color": "",
         "popup_text_color": ""
@@ -878,6 +900,7 @@
         "content_item_zwJyHR",
         "content_item_8XDTqG"
       ],
+      "disabled": true,
       "name": "Info slider",
       "settings": {
         "title": "find your favorite 💘",
@@ -1394,6 +1417,7 @@
       ],
       "settings": {
         "hide_on_mobile": false,
+        "columns_desktop": 4,
         "title": "nicht noch so ein Bio-Riegel…",
         "subtitle": "sondern der Snack, der zeigt, dass bio alles kann, nur nicht langweilig sein. Unsere treats sind reich an Ballaststoffen, ohne Industriezucker und nur mit der natürlichen Süße der Dattel gesüßt. 30% weniger Zucker als herkömmliche Süßigkeiten, aber so gut, dass es sich anfühlt wie eine Sünde. Ist es aber nicht! Fair-Trade-Schokolade außen, beste Bio-Zutaten innen, recycelbare Verpackung drumherum und ganz viel Herz, Leidenschaft und Spaß dazwischen.",
         "button_text": "",

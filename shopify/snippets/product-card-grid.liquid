@@ -115,7 +115,7 @@
         </div>
       </div>
 
-      {% if product.metafields.custom.bundle_config != blank %}
+      {% if product.metafields.custom.bundle_config != blank or product.metafields.custom.card_link_to_product.value == true %}
         <a class="button product-form__button" href="{{ product.url }}">
           {{ 'collections.product_card.configure_bundle' | t }}
         </a>
