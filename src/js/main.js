@@ -40,6 +40,7 @@ require("./components/cart-goodies");
 require("./components/product-form");
 require("./components/ingredients");
 require("./components/raffle-form");
+require("./components/order-raffle");
 
 /*================ Sections ================*/
 require("./sections/header");
