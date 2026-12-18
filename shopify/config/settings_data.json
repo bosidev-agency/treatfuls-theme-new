@@ -150,6 +150,24 @@
           "klaviyo_popup_AGC9e6"
         ],
         "settings": {}
+      },
+      "order-raffle-popup": {
+        "type": "order-raffle-popup",
+        "settings": {
+          "enable_popup": false,
+          "delay": 3,
+          "image": "shopify://shop_images/Kundenstimme_-_echte_Bewertung_fad294e1-848e-4060-a0cb-9e8740a423c2.webp",
+          "heading": "Gewinnspiel",
+          "text": "<p>Bestelle jetzt und nimm automatisch an unserem Gewinnspiel teil.</p>",
+          "yes_label": "Ja, ich nehme teil",
+          "no_label": "Nein, danke",
+          "legal_text": "",
+          "cta_label": "Jetzt entdecken",
+          "cta_link": "shopify://collections/produkte",
+          "background_color": "",
+          "accent_color": "",
+          "hover_color": ""
+        }
       }
     },
     "content_for_index": [],
