@@ -23,6 +23,9 @@
         {% if section.settings.post_success_anchor != blank %}
           data-post-success-anchor="{{ section.settings.post_success_anchor }}"
         {% endif %}
+        {% if section.settings.duplicate_email_message != blank %}
+          data-duplicate-email-message="{{ section.settings.duplicate_email_message | escape }}"
+        {% endif %}
       >
         <div class="title-wrapper raffle-form__success-message hidden">
           <div class="form-message form-message--success">
@@ -35,6 +38,7 @@
           </div>
         </div>
         <form method="post" action="/apps/treatfuls/raffle">
+          <input type="hidden" name="entries_per_email" value="{{ section.settings.entries_per_email }}">
           {% if section.settings.klaviyo_list_id != blank %}
             <input type="hidden" name="klaviyo_list_id" value="{{ section.settings.klaviyo_list_id }}">
           {% endif %}
@@ -149,6 +153,34 @@
       "id": "google_sheet_name",
       "label": "Google Sheet tab name",
       "info": "The tab name inside the spreadsheet (e.g. Sheet1)."
+    },
+    {
+      "type": "header",
+      "content": "Entries"
+    },
+    {
+      "type": "select",
+      "id": "entries_per_email",
+      "label": "Entries per email",
+      "options": [
+        {
+          "value": "single",
+          "label": "One entry per email"
+        },
+        {
+          "value": "multiple",
+          "label": "Multiple entries per email"
+        }
+      ],
+      "default": "single",
+      "info": "Counted per Google Sheet tab."
+    },
+    {
+      "type": "text",
+      "id": "duplicate_email_message",
+      "label": "Duplicate email message",
+      "default": "Mit dieser E-Mail-Adresse hast du bereits teilgenommen.",
+      "info": "Shown when an email that already took part is submitted again. Only used with one entry per email."
     },
     {
       "type": "header",

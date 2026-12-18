@@ -112,6 +112,7 @@ class RaffleForm extends HTMLElement {
     this.raffleForm = this.querySelector("form");
     this.submitButton = this.querySelector('button[type="submit"]');
     this.postSuccessAnchor = this.dataset.postSuccessAnchor;
+    this.duplicateEmailMessage = this.dataset.duplicateEmailMessage;
     this.successMessage = this.querySelector(".raffle-form__success-message");
     this.errorMessage = this.querySelector(".raffle-form__error-message");
 
@@ -174,8 +175,10 @@ class RaffleForm extends HTMLElement {
 
       if (result.success) {
         this.showSuccessMessage();
+      } else if (result.error === "duplicate_email" && this.duplicateEmailMessage) {
+        this.showErrorMessage(this.duplicateEmailMessage);
       } else {
-        this.showErrorMessage(result.message);
+        this.showErrorMessage("Fehler: " + result.message);
       }
 
       this.closest("section")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -194,8 +197,7 @@ class RaffleForm extends HTMLElement {
   showErrorMessage(message) {
     this.errorMessage.classList.remove("hidden");
     this.submitButton.disabled = false;
-    this.errorMessage.querySelector(".raffle-form__error-message-text").textContent =
-      "Fehler: " + message;
+    this.errorMessage.querySelector(".raffle-form__error-message-text").textContent = message;
     this.updateSubmitButtonState();
   }
 }
